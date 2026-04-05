@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Leo Chen</title>
+<meta name="description" content="Leo Chen's blog on data, automation, startup life, and the journey to Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">leo<span>.</span>chen</a>
+  <button class="nav-hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-links"><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#projects">Projects</a><a href="/blog/">Blog</a><a href="/#contact" class="nav-cta">Contact</a></div>
+</nav>
+<main>
+<section class="blog-hero">
+  <h1>Blog <span class="zh">部落格</span></h1>
+  <p>Data · Startup · Australia · Life</p>
+</section>
+<div class="blog-filters">
+  <button class="blog-pill active" onclick="filterPosts('all')">All 全部</button>
+  <button class="blog-pill" onclick="filterPosts('data')">Data 數據</button>
+  <button class="blog-pill" onclick="filterPosts('startup')">Startup 新創</button>
+  <button class="blog-pill" onclick="filterPosts('australia')">Australia 澳洲</button>
+  <button class="blog-pill" onclick="filterPosts('life')">Life 生活</button>
+</div>
+<div class="blog-list">
+  <!-- POST TEMPLATE — 複製這個區塊，改內容，加上 data-cat 分類 -->
+  <a href="/blog/sample-post/" class="blog-list-item" data-cat="startup">
+    <div class="blog-list-date">2026-04-01 · Career</div>
+    <h2 class="blog-list-title">Why I Started This Blog<br>為什麼我開始寫部落格</h2>
+    <p class="blog-list-excerpt">Documenting my journey from startup analyst to pursuing a Master's in Business Analytics in Sydney.</p>
+    <div class="blog-list-tags"><span>Career</span><span>Australia</span></div>
+  </a>
+  <!-- 新增文章請複製上面的區塊，改 href、data-cat、日期、標題、摘要、標籤 -->
+  <!-- data-cat 選項：data / startup / australia / life -->
+</div>
+</main>
+<footer><div class="container"><p>© 2026 leo.chen — built with precision</p></div></footer>
+<script src="/js/main.js"></script>
+<script>
+function filterPosts(cat){
+  document.querySelectorAll('.blog-pill').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.blog-list-item').forEach(item=>{
+    item.style.display=(cat==='all'||item.dataset.cat===cat)?'block':'none';
+  });
+}
+</script>
+</body>
+</html>
